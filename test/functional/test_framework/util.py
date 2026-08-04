@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2014-present The Bitcoin Core developers
+# Copyright (c) 2014-present The LeafChain Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Helpful routines for regression testing."""
@@ -277,12 +277,12 @@ class Binaries:
         ] if use_valgrind else []
 
     def node_argv(self, **kwargs):
-        "Return argv array that should be used to invoke bitcoind"
-        return self._argv("node", self.paths.bitcoind, **kwargs)
+        "Return argv array that should be used to invoke leafchain"
+        return self._argv("node", self.paths.leafchain, **kwargs)
 
     def rpc_argv(self):
-        "Return argv array that should be used to invoke bitcoin-cli"
-        # Add -nonamed because "bitcoin rpc" enables -named by default, but bitcoin-cli doesn't
+        "Return argv array that should be used to invoke leafchain-cli"
+        # Add -nonamed because "bitcoin rpc" enables -named by default, but leafchain-cli doesn't
         return self._argv("rpc", self.paths.bitcoincli) + ["-nonamed"]
 
     def bench_argv(self):
@@ -290,15 +290,15 @@ class Binaries:
         return self._argv("bench", self.paths.bitcoin_bench)
 
     def tx_argv(self):
-        "Return argv array that should be used to invoke bitcoin-tx"
+        "Return argv array that should be used to invoke leafchain-tx"
         return self._argv("tx", self.paths.bitcointx)
 
     def util_argv(self):
-        "Return argv array that should be used to invoke bitcoin-util"
+        "Return argv array that should be used to invoke leafchain-util"
         return self._argv("util", self.paths.bitcoinutil)
 
     def wallet_argv(self):
-        "Return argv array that should be used to invoke bitcoin-wallet"
+        "Return argv array that should be used to invoke leafchain-wallet"
         return self._argv("wallet", self.paths.bitcoinwallet)
 
     def chainstate_argv(self):
@@ -309,7 +309,7 @@ class Binaries:
         """Return argv array that should be used to invoke the command.
 
         It either uses the bitcoin wrapper executable (if BITCOIN_CMD, need_ipc,
-        or use_gui are set), or the direct binary path (bitcoind, etc). When
+        or use_gui are set), or the direct binary path (leafchain, etc). When
         bin_dir is set (by tests calling binaries from previous releases) it
         always uses the direct path.
 
@@ -335,13 +335,13 @@ def get_binary_paths(config):
     paths = types.SimpleNamespace()
     binaries = {
         "bitcoin": "BITCOIN_BIN",
-        "bitcoind": "BITCOIND",
+        "leafchain": "BITCOIND",
         "bench_bitcoin": "BITCOIN_BENCH",
-        "bitcoin-cli": "BITCOINCLI",
-        "bitcoin-util": "BITCOINUTIL",
-        "bitcoin-tx": "BITCOINTX",
+        "leafchain-cli": "BITCOINCLI",
+        "leafchain-util": "BITCOINUTIL",
+        "leafchain-tx": "BITCOINTX",
         "bitcoin-chainstate": "BITCOINCHAINSTATE",
-        "bitcoin-wallet": "BITCOINWALLET",
+        "leafchain-wallet": "BITCOINWALLET",
     }
     # Set paths to bitcoin core binaries allowing overrides with environment
     # variables.

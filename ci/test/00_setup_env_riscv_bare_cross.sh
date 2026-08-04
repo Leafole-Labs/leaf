@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Copyright (c) Bitcoin Core developers
+# Copyright (c) LeafChain Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-# Copyright (c) 2017-present The Bitcoin Core developers
+# Copyright (c) 2017-present The LeafChain Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Test wallet load on startup.
 
-Verify that a bitcoind node can maintain list of wallets loading on startup
+Verify that a leafchain node can maintain list of wallets loading on startup
 """
 import os
 import shutil

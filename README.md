@@ -17,7 +17,7 @@ fully validate blocks and transactions.
 It includes a wallet, command-line tools, and optional graphical user interface
 support.
 
-LeafChain is a decentralized cryptocurrency network based on Bitcoin Core
+LeafChain is a decentralized cryptocurrency network based on LeafChain Core
 technology, redesigned with its own parameters, identity, and network rules.
 
 Further information about LeafChain Core is available in the [doc folder](/doc).
@@ -27,7 +27,7 @@ License
 
 LeafChain Core is released under the terms of the MIT license.
 
-This project is based on Bitcoin Core, originally released by the Bitcoin Core
+This project is based on LeafChain Core, originally released by the LeafChain Core
 developers under the MIT license.
 
 See [COPYING](COPYING) for more information.
@@ -78,4 +78,4 @@ Community contributors can help translate the project and improve localization.
 LeafChain Core
 Copyright © LeafChain Developers
 
-Based on Bitcoin Core
+Based on LeafChain Core

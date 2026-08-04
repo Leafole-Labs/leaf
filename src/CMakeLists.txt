@@ -1,10 +1,10 @@
-# Copyright (c) 2023-present The Bitcoin Core developers
+# Copyright (c) 2023-present The LeafChain Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit/.
 
 include(AddWindowsResources)
 
-configure_file(${PROJECT_SOURCE_DIR}/cmake/bitcoin-build-config.h.in bitcoin-build-config.h USE_SOURCE_PERMISSIONS @ONLY)
+configure_file(${PROJECT_SOURCE_DIR}/cmake/leafchain-build-config.h.in leafchain-build-config.h USE_SOURCE_PERMISSIONS @ONLY)
 include_directories(${CMAKE_CURRENT_BINARY_DIR} ${CMAKE_CURRENT_SOURCE_DIR})
 
 #=============================
@@ -44,9 +44,9 @@ if(NOT IS_SOURCE_TARBALL AND PROJECT_IS_TOP_LEVEL)
   find_package(Git QUIET)
 endif()
 add_custom_target(generate_build_info
-  BYPRODUCTS ${PROJECT_BINARY_DIR}/src/bitcoin-build-info.h
-  COMMAND ${CMAKE_COMMAND} -DGIT_EXECUTABLE=${GIT_EXECUTABLE} -DBUILD_INFO_HEADER_PATH=${PROJECT_BINARY_DIR}/src/bitcoin-build-info.h -DSOURCE_DIR=${PROJECT_SOURCE_DIR} -P ${PROJECT_SOURCE_DIR}/cmake/script/GenerateBuildInfo.cmake
-  COMMENT "Generating bitcoin-build-info.h"
+  BYPRODUCTS ${PROJECT_BINARY_DIR}/src/leafchain-build-info.h
+  COMMAND ${CMAKE_COMMAND} -DGIT_EXECUTABLE=${GIT_EXECUTABLE} -DBUILD_INFO_HEADER_PATH=${PROJECT_BINARY_DIR}/src/leafchain-build-info.h -DSOURCE_DIR=${PROJECT_SOURCE_DIR} -P ${PROJECT_SOURCE_DIR}/cmake/script/GenerateBuildInfo.cmake
+  COMMENT "Generating leafchain-build-info.h"
   VERBATIM
 )
 add_library(bitcoin_clientversion STATIC
@@ -162,25 +162,25 @@ if(ENABLE_WALLET)
   add_subdirectory(wallet)
 
   if(BUILD_WALLET_TOOL)
-    add_executable(bitcoin-wallet
+    add_executable(leafchain-wallet
       bitcoin-wallet.cpp
       init/bitcoin-wallet.cpp
       wallet/wallettool.cpp
     )
-    add_windows_resources(bitcoin-wallet bitcoin-wallet-res.rc)
-    add_windows_application_manifest(bitcoin-wallet)
-    target_link_libraries(bitcoin-wallet
+    add_windows_resources(leafchain-wallet leafchain-wallet-res.rc)
+    add_windows_application_manifest(leafchain-wallet)
+    target_link_libraries(leafchain-wallet
       core_interface
       bitcoin_wallet
       bitcoin_common
       bitcoin_util
     )
-    install_binary_component(bitcoin-wallet HAS_MANPAGE)
+    install_binary_component(leafchain-wallet HAS_MANPAGE)
   endif()
 endif()
 
 
-# P2P and RPC server functionality used by `bitcoind` and `bitcoin-qt` executables.
+# P2P and RPC server functionality used by `leafchain` and `leafchain-qt` executables.
 add_library(bitcoin_node STATIC EXCLUDE_FROM_ALL
   addrdb.cpp
   addrman.cpp
@@ -300,42 +300,42 @@ if(WITH_EMBEDDED_ASMAP)
   )
 endif()
 
-# Bitcoin wrapper executable that can call other executables.
-if(BUILD_BITCOIN_BIN)
-  add_executable(bitcoin bitcoin.cpp)
-  add_windows_resources(bitcoin bitcoin-res.rc)
-  add_windows_application_manifest(bitcoin)
-  target_link_libraries(bitcoin core_interface bitcoin_common bitcoin_util)
-  install_binary_component(bitcoin HAS_MANPAGE)
+# LeafChain wrapper executable that can call other executables.
+if(BUILD_LEAFCHAIN_BIN)
+  add_executable(leafchain bitcoin.cpp)
+  add_windows_resources(leafchain leafchain-res.rc)
+  add_windows_application_manifest(leafchain)
+  target_link_libraries(leafchain core_interface bitcoin_common bitcoin_util)
+  install_binary_component(leafchain HAS_MANPAGE)
 endif()
 
-# Bitcoin Core bitcoind.
-if(BUILD_DAEMON)
-  add_executable(bitcoind
+# LeafChain Core leafchaind.
+if(BUILD_LEAFCHAIN_DAEMON)
+  add_executable(leafchaind
     bitcoind.cpp
     init/bitcoind.cpp
   )
-  add_windows_resources(bitcoind bitcoind-res.rc)
-  add_windows_application_manifest(bitcoind)
-  target_link_libraries(bitcoind
+  add_windows_resources(leafchaind leafchain-res.rc)
+  add_windows_application_manifest(leafchaind)
+  target_link_libraries(leafchaind
     core_interface
     bitcoin_node
     $<TARGET_NAME_IF_EXISTS:bitcoin_wallet>
   )
-  install_binary_component(bitcoind HAS_MANPAGE)
+  install_binary_component(leafchaind HAS_MANPAGE)
 endif()
-if(ENABLE_IPC AND BUILD_DAEMON)
-  add_executable(bitcoin-node
+if(ENABLE_IPC AND BUILD_LEAFCHAIN_DAEMON)
+  add_executable(leafchain-node
     bitcoind.cpp
     init/bitcoin-node.cpp
   )
-  target_link_libraries(bitcoin-node
+  target_link_libraries(leafchain-node
     core_interface
     bitcoin_node
     bitcoin_ipc
     $<TARGET_NAME_IF_EXISTS:bitcoin_wallet>
   )
-  install_binary_component(bitcoin-node INTERNAL)
+  install_binary_component(leafchain-node INTERNAL)
 endif()
 
 
@@ -350,47 +350,47 @@ target_link_libraries(bitcoin_cli
 )
 
 
-# Bitcoin Core RPC client
+# LeafChain Core RPC client
 if(BUILD_CLI)
-  add_executable(bitcoin-cli bitcoin-cli.cpp init/basic.cpp)
-  add_windows_resources(bitcoin-cli bitcoin-cli-res.rc)
-  add_windows_application_manifest(bitcoin-cli)
-  target_link_libraries(bitcoin-cli
+  add_executable(leafchain-cli bitcoin-cli.cpp init/basic.cpp)
+  add_windows_resources(leafchain-cli leafchain-cli-res.rc)
+  add_windows_application_manifest(leafchain-cli)
+  target_link_libraries(leafchain-cli
     core_interface
     bitcoin_cli
     bitcoin_common
     bitcoin_ipc
     bitcoin_util
   )
-  install_binary_component(bitcoin-cli HAS_MANPAGE)
+  install_binary_component(leafchain-cli HAS_MANPAGE)
 endif()
 
 
 if(BUILD_TX)
-  add_executable(bitcoin-tx bitcoin-tx.cpp)
-  add_windows_resources(bitcoin-tx bitcoin-tx-res.rc)
-  add_windows_application_manifest(bitcoin-tx)
-  target_link_libraries(bitcoin-tx
+  add_executable(leafchain-tx bitcoin-tx.cpp)
+  add_windows_resources(leafchain-tx leafchain-tx-res.rc)
+  add_windows_application_manifest(leafchain-tx)
+  target_link_libraries(leafchain-tx
     core_interface
     bitcoin_common
     bitcoin_util
     univalue
   )
-  install_binary_component(bitcoin-tx HAS_MANPAGE)
+  install_binary_component(leafchain-tx HAS_MANPAGE)
 endif()
 
 
 if(BUILD_UTIL)
-  add_executable(bitcoin-util bitcoin-util.cpp)
-  add_windows_resources(bitcoin-util bitcoin-util-res.rc)
-  add_windows_application_manifest(bitcoin-util)
-  target_link_libraries(bitcoin-util
+  add_executable(leafchain-util bitcoin-util.cpp)
+  add_windows_resources(leafchain-util leafchain-util-res.rc)
+  add_windows_application_manifest(leafchain-util)
+  target_link_libraries(leafchain-util
     core_interface
     bitcoin_common
     bitcoin_util
     univalue
   )
-  install_binary_component(bitcoin-util HAS_MANPAGE)
+  install_binary_component(leafchain-util HAS_MANPAGE)
 endif()
 
 
@@ -405,16 +405,16 @@ if(BUILD_KERNEL_LIB)
     add_subdirectory(test/kernel)
   endif()
   if(BUILD_UTIL_CHAINSTATE)
-    add_executable(bitcoin-chainstate
-      bitcoin-chainstate.cpp
+    add_executable(leafchain-chainstate
+      leafchain-chainstate.cpp
     )
-    add_windows_application_manifest(bitcoin-chainstate)
-    target_link_libraries(bitcoin-chainstate
+    add_windows_application_manifest(leafchain-chainstate)
+    target_link_libraries(leafchain-chainstate
       PRIVATE
         core_interface
         bitcoinkernel
     )
-    install_binary_component(bitcoin-chainstate INTERNAL)
+    install_binary_component(leafchain-chainstate INTERNAL)
   endif()
 endif()
 

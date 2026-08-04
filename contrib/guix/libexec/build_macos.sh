@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copyright (c) The Bitcoin Core developers
+# Copyright (c) The LeafChain Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or https://opensource.org/license/mit.
 export LC_ALL=C.UTF-8
@@ -47,10 +47,10 @@ mkdir -p "$DISTSRC"
           -DWITH_CCACHE=OFF \
           -Werror=dev
 
-    # Build Bitcoin Core
+    # Build LeafChain Core
     cmake --build build -j "$JOBS"
 
-    # Install built Bitcoin Core
+    # Install built LeafChain Core
     cmake --install build --strip
 )
 

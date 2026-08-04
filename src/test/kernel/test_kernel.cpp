@@ -1,4 +1,4 @@
-// Copyright (c) 2024-present The Bitcoin Core developers
+// Copyright (c) 2024-present The LeafChain Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -766,7 +766,7 @@ Context create_context(std::shared_ptr<TestKernelNotifications> notifications, C
 BOOST_AUTO_TEST_CASE(btck_chainman_tests)
 {
     Logger logger{std::make_unique<TestLog>()};
-    auto test_directory{TestDirectory{"chainman_test_bitcoin_kernel"}};
+    auto test_directory{TestDirectory{"chainman_test_leafchain_kernel"}};
 
     { // test with default context
         Context context{};
@@ -1016,7 +1016,7 @@ BOOST_AUTO_TEST_CASE(btck_check_block_context_free)
 
 BOOST_AUTO_TEST_CASE(btck_chainman_mainnet_tests)
 {
-    auto test_directory{TestDirectory{"mainnet_test_bitcoin_kernel"}};
+    auto test_directory{TestDirectory{"mainnet_test_leafchain_kernel"}};
     chainman_mainnet_validation_test(test_directory);
     chainman_reindex_test(test_directory);
     chainman_reindex_chainstate_test(test_directory);
@@ -1039,7 +1039,7 @@ BOOST_AUTO_TEST_CASE(btck_block_hash_tests)
 
 BOOST_AUTO_TEST_CASE(btck_block_tree_entry_tests)
 {
-    auto test_directory{TestDirectory{"block_tree_entry_test_bitcoin_kernel"}};
+    auto test_directory{TestDirectory{"block_tree_entry_test_leafchain_kernel"}};
     auto notifications{std::make_shared<TestKernelNotifications>()};
     auto context{create_context(notifications, ChainType::REGTEST)};
     auto chainman{create_chainman(
@@ -1086,7 +1086,7 @@ BOOST_AUTO_TEST_CASE(btck_block_tree_entry_tests)
 
 BOOST_AUTO_TEST_CASE(btck_chainman_in_memory_tests)
 {
-    auto in_memory_test_directory{TestDirectory{"in-memory_test_bitcoin_kernel"}};
+    auto in_memory_test_directory{TestDirectory{"in-memory_test_leafchain_kernel"}};
 
     auto notifications{std::make_shared<TestKernelNotifications>()};
     auto context{create_context(notifications, ChainType::REGTEST)};
@@ -1110,7 +1110,7 @@ BOOST_AUTO_TEST_CASE(btck_chainman_in_memory_tests)
 
 BOOST_AUTO_TEST_CASE(btck_chainman_regtest_tests)
 {
-    auto test_directory{TestDirectory{"regtest_test_bitcoin_kernel"}};
+    auto test_directory{TestDirectory{"regtest_test_leafchain_kernel"}};
 
     auto notifications{std::make_shared<TestKernelNotifications>()};
     auto context{create_context(notifications, ChainType::REGTEST)};

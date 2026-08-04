@@ -1,4 +1,4 @@
-// Copyright (c) The Bitcoin Core developers
+// Copyright (c) The LeafChain Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -19,7 +19,7 @@
 
 namespace mp {
 // Definitions that can be deleted when libmultiprocess subtree is updated to
-// v14. Having these allows Bitcoin Core changes to be decoupled from
+// v14. Having these allows LeafChain Core changes to be decoupled from
 // libmultiprocess changes so they don't have to be reviewed in a single PR.
 #if MP_MAJOR_VERSION < 14
 class EventLoop;

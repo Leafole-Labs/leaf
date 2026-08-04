@@ -1,4 +1,4 @@
-# Copyright (c) 2025-present The Bitcoin Core developers
+# Copyright (c) 2025-present The LeafChain Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -22,7 +22,7 @@ endforeach()
 function(extract_strings output)
   execute_process(
     COMMAND ${XGETTEXT_EXECUTABLE}
-      --output=bitcoinstrings.po
+      --output=leafchain strings.po
       --no-location
       --from-code=utf-8
       --keyword=_
@@ -30,7 +30,7 @@ function(extract_strings output)
     COMMAND_ERROR_IS_FATAL ANY
   )
 
-  file(STRINGS "bitcoinstrings.po" text ENCODING "UTF-8")
+  file(STRINGS "leafchain strings.po" text ENCODING "UTF-8")
 
   set(messages "${COPYRIGHT_HOLDERS}")
   foreach(line IN LISTS text)
@@ -56,10 +56,10 @@ function(extract_strings output)
 #define UNUSED
 #endif
 
-static const char UNUSED *bitcoin_strings[] = {
+static const char UNUSED *leafchain _strings[] = {
 ]])
 
-  set(prefix "QT_TRANSLATE_NOOP(\"bitcoin-core\", \"")
+  set(prefix "QT_TRANSLATE_NOOP(\"leafchain -core\", \"")
   set(suffix "\"),\n")
 
   list(SORT messages)
@@ -95,7 +95,7 @@ foreach(directory IN LISTS subtrees exclude_dirs)
   )
 endforeach()
 
-extract_strings("${PROJECT_SOURCE_DIR}/src/qt/bitcoinstrings.cpp"
+extract_strings("${PROJECT_SOURCE_DIR}/src/qt/leafchain strings.cpp"
   ${translatable_sources}
 )
 
@@ -108,7 +108,7 @@ execute_process(
     -target-language en
     ${ui_files}
     ${qt_translatable_sources}
-    ${PROJECT_SOURCE_DIR}/src/qt/bitcoinstrings.cpp
-    -ts ${PROJECT_SOURCE_DIR}/src/qt/locale/bitcoin_en.ts
+    ${PROJECT_SOURCE_DIR}/src/qt/leafchain strings.cpp
+    -ts ${PROJECT_SOURCE_DIR}/src/qt/locale/leafchain _en.ts
   COMMAND_ERROR_IS_FATAL ANY
 )

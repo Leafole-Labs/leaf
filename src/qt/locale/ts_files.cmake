@@ -1,102 +1,102 @@
 set(ts_files
-  bitcoin_am.ts
-  bitcoin_ar.ts
-  bitcoin_ast_ES.ts
-  bitcoin_az.ts
-  bitcoin_az@latin.ts
-  bitcoin_be.ts
-  bitcoin_bg.ts
-  bitcoin_bn.ts
-  bitcoin_br.ts
-  bitcoin_bs.ts
-  bitcoin_ca.ts
-  bitcoin_cmn.ts
-  bitcoin_cs.ts
-  bitcoin_cy.ts
-  bitcoin_da.ts
-  bitcoin_de.ts
-  bitcoin_el.ts
-  bitcoin_en.ts
-  bitcoin_eo.ts
-  bitcoin_es.ts
-  bitcoin_et.ts
-  bitcoin_eu.ts
-  bitcoin_fa.ts
-  bitcoin_fi.ts
-  bitcoin_fil.ts
-  bitcoin_fo.ts
-  bitcoin_fr.ts
-  bitcoin_ga.ts
-  bitcoin_ga_IE.ts
-  bitcoin_gl.ts
-  bitcoin_gl_ES.ts
-  bitcoin_gu.ts
-  bitcoin_hak.ts
-  bitcoin_he.ts
-  bitcoin_hi.ts
-  bitcoin_hr.ts
-  bitcoin_hu.ts
-  bitcoin_id.ts
-  bitcoin_is.ts
-  bitcoin_it.ts
-  bitcoin_ja.ts
-  bitcoin_ka.ts
-  bitcoin_kk.ts
-  bitcoin_kk@latin.ts
-  bitcoin_km.ts
-  bitcoin_kn.ts
-  bitcoin_ko.ts
-  bitcoin_ku.ts
-  bitcoin_ku_IQ.ts
-  bitcoin_lt.ts
-  bitcoin_lv.ts
-  bitcoin_mi.ts
-  bitcoin_mk.ts
-  bitcoin_ml.ts
-  bitcoin_mn.ts
-  bitcoin_ms.ts
-  bitcoin_mt.ts
-  bitcoin_nb.ts
-  bitcoin_ne.ts
-  bitcoin_nl.ts
-  bitcoin_no.ts
-  bitcoin_pam.ts
-  bitcoin_pl.ts
-  bitcoin_ps.ts
-  bitcoin_pt.ts
-  bitcoin_pt_BR.ts
-  bitcoin_ro.ts
-  bitcoin_ru.ts
-  bitcoin_si.ts
-  bitcoin_sk.ts
-  bitcoin_sl.ts
-  bitcoin_sm.ts
-  bitcoin_sq.ts
-  bitcoin_sr.ts
-  bitcoin_sr@ijekavianlatin.ts
-  bitcoin_sr@latin.ts
-  bitcoin_sv.ts
-  bitcoin_sw.ts
-  bitcoin_szl.ts
-  bitcoin_ta.ts
-  bitcoin_te.ts
-  bitcoin_th.ts
-  bitcoin_tk.ts
-  bitcoin_tl.ts
-  bitcoin_tr.ts
-  bitcoin_uk.ts
-  bitcoin_ur.ts
-  bitcoin_uz.ts
-  bitcoin_uz@Cyrl.ts
-  bitcoin_uz@Latn.ts
-  bitcoin_ve.ts
-  bitcoin_yi.ts
-  bitcoin_yo.ts
-  bitcoin_yue.ts
-  bitcoin_zh-Hans.ts
-  bitcoin_zh-Hant.ts
-  bitcoin_zh.ts
-  bitcoin_zh_CN.ts
-  bitcoin_zh_HK.ts
-  bitcoin_zh_TW.ts
+  leafchain _am.ts
+  leafchain _ar.ts
+  leafchain _ast_ES.ts
+  leafchain _az.ts
+  leafchain _az@latin.ts
+  leafchain _be.ts
+  leafchain _bg.ts
+  leafchain _bn.ts
+  leafchain _br.ts
+  leafchain _bs.ts
+  leafchain _ca.ts
+  leafchain _cmn.ts
+  leafchain _cs.ts
+  leafchain _cy.ts
+  leafchain _da.ts
+  leafchain _de.ts
+  leafchain _el.ts
+  leafchain _en.ts
+  leafchain _eo.ts
+  leafchain _es.ts
+  leafchain _et.ts
+  leafchain _eu.ts
+  leafchain _fa.ts
+  leafchain _fi.ts
+  leafchain _fil.ts
+  leafchain _fo.ts
+  leafchain _fr.ts
+  leafchain _ga.ts
+  leafchain _ga_IE.ts
+  leafchain _gl.ts
+  leafchain _gl_ES.ts
+  leafchain _gu.ts
+  leafchain _hak.ts
+  leafchain _he.ts
+  leafchain _hi.ts
+  leafchain _hr.ts
+  leafchain _hu.ts
+  leafchain _id.ts
+  leafchain _is.ts
+  leafchain _it.ts
+  leafchain _ja.ts
+  leafchain _ka.ts
+  leafchain _kk.ts
+  leafchain _kk@latin.ts
+  leafchain _km.ts
+  leafchain _kn.ts
+  leafchain _ko.ts
+  leafchain _ku.ts
+  leafchain _ku_IQ.ts
+  leafchain _lt.ts
+  leafchain _lv.ts
+  leafchain _mi.ts
+  leafchain _mk.ts
+  leafchain _ml.ts
+  leafchain _mn.ts
+  leafchain _ms.ts
+  leafchain _mt.ts
+  leafchain _nb.ts
+  leafchain _ne.ts
+  leafchain _nl.ts
+  leafchain _no.ts
+  leafchain _pam.ts
+  leafchain _pl.ts
+  leafchain _ps.ts
+  leafchain _pt.ts
+  leafchain _pt_BR.ts
+  leafchain _ro.ts
+  leafchain _ru.ts
+  leafchain _si.ts
+  leafchain _sk.ts
+  leafchain _sl.ts
+  leafchain _sm.ts
+  leafchain _sq.ts
+  leafchain _sr.ts
+  leafchain _sr@ijekavianlatin.ts
+  leafchain _sr@latin.ts
+  leafchain _sv.ts
+  leafchain _sw.ts
+  leafchain _szl.ts
+  leafchain _ta.ts
+  leafchain _te.ts
+  leafchain _th.ts
+  leafchain _tk.ts
+  leafchain _tl.ts
+  leafchain _tr.ts
+  leafchain _uk.ts
+  leafchain _ur.ts
+  leafchain _uz.ts
+  leafchain _uz@Cyrl.ts
+  leafchain _uz@Latn.ts
+  leafchain _ve.ts
+  leafchain _yi.ts
+  leafchain _yo.ts
+  leafchain _yue.ts
+  leafchain _zh-Hans.ts
+  leafchain _zh-Hant.ts
+  leafchain _zh.ts
+  leafchain _zh_CN.ts
+  leafchain _zh_HK.ts
+  leafchain _zh_TW.ts
 )

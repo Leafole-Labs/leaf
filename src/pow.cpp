@@ -1,5 +1,5 @@
 // Copyright (c) 2009-2010 Satoshi Nakamoto
-// Copyright (c) 2009-present The Bitcoin Core developers
+// Copyright (c) 2009-present The LeafChain Core developers
 // Distributed under the MIT software license, see the accompanying
 // file COPYING or http://www.opensource.org/licenses/mit-license.php.
 
@@ -161,11 +161,22 @@ std::optional<arith_uint256> DeriveTarget(unsigned int nBits, const uint256 pow_
 bool CheckProofOfWorkImpl(uint256 hash, unsigned int nBits, const Consensus::Params& params)
 {
     auto bnTarget{DeriveTarget(nBits, params.powLimit)};
-    if (!bnTarget) return false;
+    if (!bnTarget) {
+        std::cout << "DeriveTarget() falhou!" << std::endl;
+        return false;
+    }
+
+    std::cout << "HASH      = " << hash.ToString() << std::endl;
+    std::cout << "NBITS     = " << std::hex << nBits << std::dec << std::endl;
+    std::cout << "TARGET    = " << bnTarget->GetHex() << std::endl;
+    std::cout << "HASH_ARITH= " << UintToArith256(hash).GetHex() << std::endl;
 
     // Check proof of work matches claimed amount
-    if (UintToArith256(hash) > bnTarget)
+    if (UintToArith256(hash) > *bnTarget) {
+        std::cout << "POW INVALIDO!" << std::endl;
         return false;
+    }
 
+    std::cout << "POW OK!" << std::endl;
     return true;
 }

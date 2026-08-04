@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Copyright (c) 2021-present The Bitcoin Core developers
+# Copyright (c) 2021-present The LeafChain Core developers
 # Distributed under the MIT software license, see the accompanying
 # file COPYING or http://www.opensource.org/licenses/mit-license.php.
 """Tests related to node initialization."""
@@ -57,7 +57,7 @@ class InitTest(BitcoinTestFramework):
             if platform.system() == 'Windows':
                 # Don't call Python's terminate() since it calls
                 # TerminateProcess(), which unlike SIGTERM doesn't allow
-                # bitcoind to perform any shutdown logic.
+                # leafchain to perform any shutdown logic.
                 os.kill(node.process.pid, signal.CTRL_BREAK_EVENT)
             else:
                 node.process.terminate()
@@ -345,7 +345,7 @@ class InitTest(BitcoinTestFramework):
             self.log.debug(f"Restored previous RLIMIT_NOFILE limits (soft={soft}, hard={hard})")
 
     def init_rlimit_test(self):
-        """Test that bitcoind starts correctly when the soft RLIMIT_NOFILE limit is RLIM_INFINITY."""
+        """Test that leafchain starts correctly when the soft RLIMIT_NOFILE limit is RLIM_INFINITY."""
         if self.RLIM_INFINITY is None:
             self.log.info("Skipping: resource module not available")
             return
@@ -354,7 +354,7 @@ class InitTest(BitcoinTestFramework):
         self.restart_node_with_fd_limit(self.RLIM_INFINITY)
 
     def init_rlimit_large_test(self):
-        """Test that bitcoind starts correctly when the soft RLIMIT_NOFILE limit is above INT_MAX."""
+        """Test that leafchain starts correctly when the soft RLIMIT_NOFILE limit is above INT_MAX."""
         if self.RLIM_INFINITY is None:
             self.log.info("Skipping: resource module not available")
             return
