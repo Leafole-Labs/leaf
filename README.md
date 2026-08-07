@@ -5,9 +5,6 @@ https://leafole.dev
 
 LeafChain Core is the reference implementation of the LeafChain network.
 
-For an immediately usable binary version of LeafChain Core, see:
-https://leafole.dev/downloads
-
 What is LeafChain Core?
 -----------------------
 
@@ -78,4 +75,4 @@ Community contributors can help translate the project and improve localization.
 LeafChain Core
 Copyright © LeafChain Developers
 
-Based on LeafChain Core
+Based on Bitcoin Core
