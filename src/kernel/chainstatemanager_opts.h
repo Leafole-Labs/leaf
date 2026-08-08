@@ -21,7 +21,7 @@
 class CChainParams;
 class ValidationSignals;
 
-static constexpr auto DEFAULT_MAX_TIP_AGE{30d};
+static constexpr auto DEFAULT_MAX_TIP_AGE{std::chrono::hours{24 * 30}};
 static constexpr int32_t DEFAULT_PREVOUTFETCH_THREADS{8};
 
 namespace kernel {
